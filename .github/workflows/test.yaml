@@ -1,0 +1,14 @@
+name: Practice Pipelines
+on: push 
+jobs:
+  build:
+    runs-on: ubuntu-latest 
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v3
+      - name: Run the lint test
+        run: npm ci
+      - name: Run the tests
+        run: npm test
+      - name: Build the Scripts
+        run: npm build
