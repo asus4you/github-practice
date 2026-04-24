@@ -1,16 +1,18 @@
 name: Practice Pipelines
 on: push 
 jobs:
-  build:
+  Deploy:
     runs-on: ubuntu-latest 
     steps:
       - name: Checkout the code
         uses: actions/checkout@v3
-      - name: Install Nodejs
+      - name: Install Nodejs Dependencies
         run: npm ci
       - name: run the lint test
-        run: npm lint
+        run: npm run lint
       - name: Run the tests
-        run: npm test
+        run: npm run test
       - name: Build the Scripts
-        run: npm build
+        run: npm run build
+      - name: Deploy Code 
+        run: echo "Deploying the Code Macha!!"
